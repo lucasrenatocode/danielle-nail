@@ -1,0 +1,49 @@
+.days {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.days legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.dayRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.day {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.day:hover {
+  border-color: var(--wine);
+}
+.day[aria-pressed='true'] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--cream);
+}
+
+.inline {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+}
+.listRow {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .inline {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) auto;
+  }
+}

@@ -1,0 +1,13 @@
+-- Seed intencionalmente vazio: preços, durações e horários de funcionamento devem
+-- ser informados pela Danielle. Cadastre tudo pelo painel administrativo.
+--
+-- Exemplo (NÃO executar com valores inventados) de como um serviço entra pelo SQL:
+--
+-- insert into public.services (name, description, application_price, maintenance_price, duration_minutes, image_path)
+-- values ('<nome>', '<descrição>', <preço aplicação>, <preço manutenção>, <minutos>, 'burgundy-gold');
+--
+-- Para criar a primeira administradora:
+--   1) Crie o usuário em Authentication > Users (e-mail + senha).
+--   2) Execute, trocando o UUID pelo id do usuário criado:
+--      insert into public.profiles (id, role, full_name)
+--      values ('00000000-0000-0000-0000-000000000000', 'admin', 'Danielle Oliveira');

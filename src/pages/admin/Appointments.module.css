@@ -1,0 +1,72 @@
+.filters {
+  display: grid;
+  gap: 14px;
+}
+.item {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'when status'
+    'who who'
+    'actions actions';
+  align-items: start;
+}
+.when {
+  grid-area: when;
+}
+.who {
+  grid-area: who;
+}
+.status {
+  grid-area: status;
+}
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.time {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--wine);
+  font-variant-numeric: lining-nums;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.slot {
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-size: 1rem;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.slot:hover {
+  border-color: var(--wine);
+}
+.slot[aria-checked='true'] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--cream);
+}
+
+@media (min-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .item {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+    grid-template-areas: 'when who status actions';
+    align-items: center;
+    gap: 20px;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+}

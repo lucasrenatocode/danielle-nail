@@ -1,0 +1,134 @@
+.btn {
+  --bg: var(--wine);
+  --fg: var(--cream);
+  --bd: var(--wine);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.btn:hover {
+  --bg: var(--wine-deep);
+  --bd: var(--wine-deep);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sm {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 0.72rem;
+}
+
+.full {
+  width: 100%;
+}
+
+.secondary {
+  --bg: transparent;
+  --fg: var(--wine);
+  --bd: var(--wine);
+}
+.secondary:hover {
+  --bg: var(--wine);
+  --fg: var(--cream);
+  --bd: var(--wine);
+}
+
+.light {
+  --bg: var(--cream);
+  --fg: var(--wine);
+  --bd: var(--cream);
+}
+.light:hover {
+  --bg: var(--sand);
+  --bd: var(--sand);
+}
+
+.outlineLight {
+  --bg: transparent;
+  --fg: var(--cream);
+  --bd: rgba(247, 241, 232, 0.55);
+}
+.outlineLight:hover {
+  --bg: var(--cream);
+  --fg: var(--wine);
+  --bd: var(--cream);
+}
+
+.text {
+  --bg: transparent;
+  --fg: var(--wine);
+  --bd: transparent;
+  padding: 0 2px;
+  border-radius: 0;
+  min-height: 44px;
+}
+.text:hover {
+  --bg: transparent;
+  --bd: transparent;
+}
+.text .label {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.35s var(--ease);
+}
+.text:hover .label,
+.text:focus-visible .label {
+  background-size: 100% 1px;
+}
+
+.arrow {
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.loading .label {
+  opacity: 0.6;
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

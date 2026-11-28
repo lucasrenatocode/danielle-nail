@@ -1,0 +1,200 @@
+/* Primitivas compartilhadas do painel: prioriza leitura rápida e toque confortável. */
+.page {
+  display: grid;
+  gap: 28px;
+}
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+}
+.sub {
+  margin-top: 6px;
+  color: var(--taupe);
+}
+
+.panel {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--ivory);
+}
+.panelTitle {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+}
+.panelHint {
+  margin-bottom: 18px;
+  color: var(--taupe);
+  font-size: 0.92rem;
+}
+
+.banner {
+  padding: 14px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--sand);
+  font-size: 0.95rem;
+}
+.bannerError {
+  border-color: var(--danger);
+  background: #f6e6e4;
+  color: var(--danger);
+}
+.bannerOk {
+  border-color: var(--success);
+  background: #e6efe9;
+  color: var(--success);
+}
+
+/* formulários */
+.formGrid {
+  display: grid;
+  gap: 16px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.label {
+  color: var(--taupe);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+}
+textarea.control {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.control:hover {
+  border-color: var(--taupe);
+}
+.control:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(91, 26, 43, 0.14);
+}
+.help {
+  color: var(--taupe);
+  font-size: 0.85rem;
+}
+.fieldError {
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+.inlineCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.inlineCheck input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wine);
+}
+.row2 {
+  display: grid;
+  gap: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* listas em linhas */
+.rows {
+  border-top: 1px solid var(--line-strong);
+}
+.rowItem {
+  display: grid;
+  gap: 10px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.muted {
+  color: var(--taupe);
+}
+.strong {
+  font-weight: 600;
+}
+.small {
+  font-size: 0.88rem;
+}
+.empty {
+  padding: 28px 0;
+  color: var(--taupe);
+}
+
+/* selo de status */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge_pending {
+  background: #f3e3c4;
+  color: #6b4a0f;
+}
+.badge_confirmed {
+  background: #dcebe1;
+  color: var(--success);
+}
+.badge_cancelled {
+  background: #f1dcdc;
+  color: var(--danger);
+}
+.badge_completed {
+  background: var(--sand);
+  color: var(--taupe);
+}
+
+/* vagas do dia: uma marca por vaga */
+.pips {
+  display: inline-flex;
+  gap: 5px;
+  vertical-align: middle;
+}
+.pip {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--wine);
+  border-radius: 50%;
+}
+.pipOn {
+  background: var(--wine);
+}
+
+@media (min-width: 720px) {
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}

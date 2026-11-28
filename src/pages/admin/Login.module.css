@@ -1,0 +1,63 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px var(--gutter);
+  background: var(--sand);
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(28px, 6vw, 44px);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--wine);
+}
+.role {
+  margin-top: 8px;
+  margin-bottom: 28px;
+  color: var(--taupe);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.form {
+  display: grid;
+  gap: 18px;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+}
+.help,
+.notice {
+  color: var(--taupe);
+  font-size: 0.95rem;
+}
+.error {
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+.linkBtn {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--taupe);
+  font-size: 0.88rem;
+}

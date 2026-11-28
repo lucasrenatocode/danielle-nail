@@ -1,0 +1,250 @@
+.stepTitle {
+  font-size: clamp(1.9rem, 4vw, 2.3rem);
+  font-weight: 500;
+  outline: none;
+}
+.stepHint {
+  margin-top: 8px;
+  color: var(--taupe);
+  font-size: 0.98rem;
+}
+.content {
+  margin-top: 22px;
+}
+
+/* ---- lista de serviços ---- */
+.serviceList {
+  display: grid;
+  gap: 12px;
+}
+.serviceItem {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 18px 12px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  text-align: left;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.serviceItem:hover:not(:disabled) {
+  border-color: var(--wine);
+  background: #fff;
+  transform: translateY(-2px);
+}
+.serviceItem:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.serviceThumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--sand);
+  object-fit: cover;
+}
+.serviceThumbEmpty {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-style: italic;
+}
+.serviceName {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.serviceMeta {
+  margin-top: 4px;
+  color: var(--taupe);
+  font-size: 0.9rem;
+}
+.servicePrice {
+  color: var(--wine);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---- horários ---- */
+.period {
+  margin-bottom: 20px;
+}
+.periodLabel {
+  margin-bottom: 10px;
+  color: var(--taupe);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.timeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 10px;
+}
+.time {
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--cream);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+.time:hover {
+  border-color: var(--wine);
+  transform: translateY(-1px);
+}
+.timeSelected {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--cream);
+}
+
+/* ---- formulário ---- */
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---- resumo ---- */
+.summary {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+}
+.summaryRow {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.summaryRow + .summaryRow {
+  border-top: 1px solid var(--line);
+}
+.summaryRow dt {
+  color: var(--taupe);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-top: 4px;
+}
+.summaryRow dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.notice {
+  margin-top: 16px;
+  color: var(--taupe);
+  font-size: 0.92rem;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(155, 44, 44, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(155, 44, 44, 0.07);
+  color: #6d1f1f;
+  font-size: 0.96rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.actionsEnd {
+  justify-content: flex-end;
+}
+
+/* ---- sucesso ---- */
+.success {
+  text-align: center;
+}
+.check {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--cream);
+  animation: pop 0.5s var(--ease);
+}
+.success .summary {
+  margin-top: 22px;
+  text-align: left;
+}
+.successActions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.skeleton {
+  display: grid;
+  gap: 10px;
+}
+.skeletonItem {
+  height: 88px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--sand), #f3eadc, var(--sand));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .serviceItem {
+    grid-template-columns: 56px 1fr;
+  }
+  .serviceThumb,
+  .serviceThumbEmpty {
+    width: 56px;
+    height: 56px;
+  }
+  .servicePrice {
+    grid-column: 2;
+  }
+  .summaryRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

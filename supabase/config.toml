@@ -1,0 +1,26 @@
+# Configuração do Supabase CLI (desenvolvimento local e deploy das funções).
+project_id = "danielle-nails"
+
+[api]
+enabled = true
+schemas = ["public"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/admin/redefinir-senha"]
+# Sem cadastro público: administradoras são criadas manualmente (ver README).
+enable_signup = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+# Funções públicas: chamadas por visitantes sem login. A proteção é o rate limit,
+# a validação de entrada e o fato de que só elas têm acesso às RPCs (service_role).
+[functions.availability]
+verify_jwt = false
+
+[functions.book-appointment]
+verify_jwt = false

@@ -1,0 +1,33 @@
+.article {
+  padding-block: clamp(56px, 9vw, 120px);
+}
+.title {
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 400;
+}
+.intro {
+  margin-top: 20px;
+  color: var(--taupe);
+  font-size: 1.15rem;
+}
+.article h2 {
+  margin-top: 44px;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  color: var(--wine);
+}
+.article p + p,
+.article ul + p {
+  margin-top: 12px;
+}
+.article ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.updated {
+  margin-top: 48px !important;
+  color: var(--taupe);
+  font-size: 0.9rem;
+}

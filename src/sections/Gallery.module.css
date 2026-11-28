@@ -1,0 +1,90 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--cream);
+}
+.section em {
+  font-style: italic;
+  color: var(--wine);
+}
+
+.head {
+  display: grid;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.head > :first-child {
+  margin-bottom: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.filter:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+.filter[aria-pressed='true'] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--cream);
+}
+
+/* Colunas fluidas: cada foto mantém a proporção original, sem cortes. */
+.wall {
+  columns: 2;
+  column-gap: 12px;
+}
+.item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+.tile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--sand);
+  line-height: 0;
+  transition: transform 0.4s var(--ease);
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.9s var(--ease);
+}
+.tile:hover .img,
+.tile:focus-visible .img {
+  transform: scale(1.025);
+}
+
+@media (min-width: 760px) {
+  .head {
+    grid-template-columns: 1fr auto;
+  }
+  .wall {
+    columns: 3;
+    column-gap: 20px;
+  }
+  .item {
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,35 @@
+.top {
+  display: grid;
+  gap: 20px;
+}
+.big {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  line-height: 1;
+  color: var(--wine);
+}
+.big span {
+  font-size: 1.4rem;
+  color: var(--taupe);
+}
+.next {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+.day {
+  grid-template-columns: 11rem 1fr;
+  align-items: center;
+  padding-block: 12px;
+}
+.dayPips {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+}

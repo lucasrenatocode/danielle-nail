@@ -1,0 +1,119 @@
+.shell {
+  min-height: 100svh;
+  background: var(--cream);
+}
+.center {
+  display: grid;
+  place-items: center;
+  min-height: 70svh;
+  padding: 24px var(--gutter);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  max-width: calc(1180px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 10px var(--gutter) 0;
+}
+.brand {
+  display: grid;
+  gap: 2px;
+  text-decoration: none;
+  line-height: 1;
+}
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--wine);
+}
+.brandRole {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.site {
+  font-size: 0.82rem;
+  color: var(--taupe);
+}
+
+/* No celular a navegação ocupa uma linha própria, com rolagem horizontal se preciso. */
+.nav {
+  order: 3;
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar {
+  display: none;
+}
+.link {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 6px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--taupe);
+  transition: color 0.2s, border-color 0.2s;
+}
+.link:hover {
+  color: var(--wine);
+}
+.active {
+  color: var(--wine);
+  border-bottom-color: var(--wine);
+}
+
+.main {
+  max-width: calc(1180px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) var(--gutter) 96px;
+}
+
+@media (min-width: 900px) {
+  .link {
+    flex: none;
+    padding: 0 14px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+  .nav {
+    order: 0;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .bar {
+    flex-wrap: nowrap;
+    padding-top: 0;
+    height: 68px;
+  }
+}

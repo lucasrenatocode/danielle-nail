@@ -1,0 +1,50 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--wine);
+  color: var(--cream);
+}
+.section em {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.cols {
+  display: grid;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.colTitle {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(247, 241, 232, 0.4);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 8px;
+  padding-block: 20px;
+  border-bottom: 1px solid rgba(247, 241, 232, 0.2);
+  color: rgba(247, 241, 232, 0.92);
+}
+.num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--gold-soft);
+  font-variant-numeric: lining-nums;
+}
+
+.note {
+  max-width: 36rem;
+  margin-top: clamp(32px, 4vw, 48px);
+  color: rgba(247, 241, 232, 0.78);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}

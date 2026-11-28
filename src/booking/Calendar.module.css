@@ -1,0 +1,128 @@
+.calendar {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.month {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.navBtn:hover:not(:disabled) {
+  background: var(--sand);
+  border-color: var(--wine);
+}
+.navBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+  text-align: center;
+  color: var(--taupe);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  gap: 4px;
+  transition: opacity 0.2s var(--ease);
+}
+.loading {
+  opacity: 0.45;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cell,
+.blank {
+  display: block;
+  aspect-ratio: 1;
+  min-height: 44px;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(58, 42, 34, 0.35);
+  font-size: 1rem;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+.day:disabled {
+  cursor: not-allowed;
+}
+
+.available {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--sand);
+}
+.available:hover {
+  border-color: var(--wine);
+  transform: scale(1.04);
+}
+
+.today:not(.selected) {
+  border-color: var(--gold);
+}
+
+.selected {
+  background: var(--wine);
+  color: var(--cream);
+  border-color: var(--wine);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--taupe);
+  font-size: 0.88rem;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sand);
+  border: 1px solid var(--line-strong);
+}

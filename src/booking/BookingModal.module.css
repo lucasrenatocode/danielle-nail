@@ -1,0 +1,53 @@
+.progress {
+  margin-bottom: 22px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.back svg {
+  transition: transform 0.25s var(--ease);
+}
+.back:hover svg {
+  transform: translateX(-4px);
+}
+
+.count {
+  color: var(--taupe);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.bar span {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition: background-color 0.3s var(--ease);
+}
+.barOn {
+  background: var(--wine) !important;
+}

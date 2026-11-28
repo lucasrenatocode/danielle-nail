@@ -1,0 +1,52 @@
+.wrap {
+  --accent: var(--wine);
+  --text: var(--ink);
+  --muted: var(--taupe);
+  max-width: 44rem;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.light {
+  --accent: var(--gold-soft);
+  --text: var(--cream);
+  --muted: rgba(247, 241, 232, 0.78);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.title {
+  color: var(--text);
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  font-weight: 400;
+}
+
+.lead {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  max-width: 36rem;
+}
+.center .lead {
+  margin-inline: auto;
+}
