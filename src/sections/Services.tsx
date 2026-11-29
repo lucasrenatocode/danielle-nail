@@ -25,10 +25,20 @@ function Price({ label, value }: { label: string; value: number | null }) {
   );
 }
 
+/** "Manutenção", "manutencao", "Manutenção em gel"… (ignora acentos e maiúsculas). */
+function isMaintenanceService(name: string): boolean {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .includes('manutencao');
+}
+
 function ServiceRow({ service }: { service: Service }) {
   const { openBooking } = useBooking();
   const image = resolveServiceImage(service.image_path);
   const bookable = service.duration_minutes !== null;
+  const maintenance = isMaintenanceService(service.name);
 
   return (
     <li className={styles.row}>
@@ -52,8 +62,11 @@ function ServiceRow({ service }: { service: Service }) {
 
       <div className={styles.side}>
         <dl className={styles.prices}>
-          <Price label="Aplicação" value={service.application_price} />
-          <Price label="Manutenção" value={service.maintenance_price} />
+          {maintenance ? (
+            <Price label="Manutenção" value={service.maintenance_price} />
+          ) : (
+            <Price label="Aplicação" value={service.application_price} />
+          )}
         </dl>
         {bookable ? (
           <Button size="sm" variant="secondary" onClick={() => openBooking(service)}>
