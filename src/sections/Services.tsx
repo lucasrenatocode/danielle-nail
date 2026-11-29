@@ -158,7 +158,7 @@ export function Services() {
               ))}
             </ul>
             <p className={styles.notice}>
-              <strong>Aviso:</strong> a remoção tem o valor de {formatBRL(REMOVAL_PRICE)}.
+              <strong>Aviso:</strong> a remoção tem o valor de {formatBRL(REMOVAL_PRICE)} reais.
             </p>
           </>
         )}

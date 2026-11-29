@@ -142,6 +142,16 @@ export async function updateService(id: string, input: Partial<ServiceInput>): P
   if (error) throw fromPostgrestError(error);
 }
 
+/** Grava a ordem de exibição: o serviço na posição i recebe sort_order = i. */
+export async function reorderServices(orderedIds: string[]): Promise<void> {
+  const client = requireClient();
+  const results = await Promise.all(
+    orderedIds.map((id, i) => client.from('services').update({ sort_order: i }).eq('id', id)),
+  );
+  const failed = results.find((r) => r.error);
+  if (failed?.error) throw fromPostgrestError(failed.error);
+}
+
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 

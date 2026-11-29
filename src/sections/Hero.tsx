@@ -55,7 +55,7 @@ export function Hero() {
           </div>
 
           <p className={`${styles.lead} ${styles.rise}`} style={{ ['--d' as string]: '160ms' }}>
-            Atendimento personalizado, técnicas modernas e acabamentos impecáveis que valorizam a sua beleza — do banho de gel ao alongamento em gel.
+            Atendimento personalizado, técnicas modernas e acabamentos impecáveis que valorizam a sua beleza.
           </p>
 
           <div className={`${styles.actions} ${styles.rise}`} style={{ ['--d' as string]: '240ms' }}>

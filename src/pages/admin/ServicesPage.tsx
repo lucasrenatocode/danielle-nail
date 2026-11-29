@@ -7,7 +7,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { friendlyAdminError } from '@/lib/errors';
 import { formatBRL, formatDuration, parsePriceInput, priceToInput } from '@/lib/format';
 import { PHOTOS, resolveServiceImage } from '@/lib/images';
-import { createService, listAllServices, updateService, uploadServiceImage } from '@/services/adminApi';
+import { createService, listAllServices, reorderServices, updateService, uploadServiceImage } from '@/services/adminApi';
 import type { Service, ServiceInput } from '@/types';
 import styles from './Services.module.css';
 
@@ -30,12 +30,34 @@ export function ServicesPage() {
     }
   }
 
+  /** Troca o serviço de posição com o vizinho (-1 = sobe, +1 = desce) e grava a nova ordem. */
+  async function move(index: number, delta: -1 | 1) {
+    if (list.status !== 'ok') return;
+    const target = index + delta;
+    if (target < 0 || target >= list.data.length) return;
+    const items = [...list.data];
+    const [moved] = items.splice(index, 1);
+    if (!moved) return;
+    items.splice(target, 0, moved);
+    const ids = items.map((s) => s.id);
+    setBusyId(moved.id);
+    setError('');
+    try {
+      await reorderServices(ids);
+      list.reload();
+    } catch (err) {
+      setError(friendlyAdminError(err));
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   return (
     <div className={a.page}>
       <div className={a.pageHead}>
         <div>
           <h1 className={a.title}>Serviços</h1>
-          <p className={a.sub}>Procedimentos, valores e fotos exibidos no site.</p>
+          <p className={a.sub}>Procedimentos, valores e fotos exibidos no site. Use as setas para mudar a ordem.</p>
         </div>
         <Button onClick={() => setEditing('new')}>Novo procedimento</Button>
       </div>
@@ -63,7 +85,7 @@ export function ServicesPage() {
 
       {list.status === 'ok' && list.data.length > 0 && (
         <ul className={a.rows}>
-          {list.data.map((s) => {
+          {list.data.map((s, index) => {
             const img = resolveServiceImage(s.image_path);
             return (
               <li key={s.id} className={`${a.rowItem} ${styles.item}`}>
@@ -81,6 +103,26 @@ export function ServicesPage() {
                   </p>
                 </div>
                 <div className={styles.actions}>
+                  <Button
+                    size="sm"
+                    variant="text"
+                    aria-label={`Subir ${s.name}`}
+                    title="Subir"
+                    disabled={index === 0 || busyId !== null}
+                    onClick={() => void move(index, -1)}
+                  >
+                    ↑
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="text"
+                    aria-label={`Descer ${s.name}`}
+                    title="Descer"
+                    disabled={index === list.data.length - 1 || busyId !== null}
+                    onClick={() => void move(index, 1)}
+                  >
+                    ↓
+                  </Button>
                   <Button size="sm" variant="secondary" onClick={() => setEditing(s)}>
                     Editar
                   </Button>
