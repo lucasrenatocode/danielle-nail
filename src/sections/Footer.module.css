@@ -1,5 +1,5 @@
 .footer {
-  background: var(--wine-deep);
+  background: var(--ink);
   color: rgba(247, 241, 232, 0.86);
   padding-block: clamp(56px, 8vw, 96px) 32px;
 }

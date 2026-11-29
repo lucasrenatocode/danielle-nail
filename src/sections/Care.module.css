@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-y);
-  background: var(--wine);
+  background: var(--ink);
   color: var(--cream);
 }
 .section em {

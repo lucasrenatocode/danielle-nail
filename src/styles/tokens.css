@@ -1,25 +1,36 @@
 :root {
-  /* Superfícies */
-  --cream: #f7f1e8;
-  --ivory: #fbf8f3;
-  --sand: #efe4d4;
-  --nude: #dcc7b3;
+  /* ---------- Paleta (mesma base do site da Sophia Ellen) ---------- */
+  --color-bg: #faf6ef; /* fundo da página */
+  --color-bg-alt: #f0e6d2; /* seções alternadas */
+  --color-surface: #ffffff; /* cartões, campos, moldura */
+  --color-ink: #1c1a17; /* texto principal */
+  --color-ink-soft: #5c5346; /* texto secundário */
+  --color-gold: #b8915a; /* dourado: detalhes, ícones, bordas */
+  --color-gold-dark: #8c6d3f; /* dourado escuro: botões e destaques em texto */
+  --color-gold-pale: #f0e6d2;
+  --color-beige-line: #e8dcc4; /* linhas e divisórias */
+  --color-success: #6b8e6b;
 
-  /* Texto */
-  --ink: #3a2a22;
-  --taupe: #6e5a4d;
+  /* ---------- Nomes usados pelos componentes ---------- */
+  --cream: var(--color-bg);
+  --ivory: var(--color-surface);
+  --sand: var(--color-bg-alt);
+  --nude: var(--color-beige-line);
 
-  /* Destaque */
-  --wine: #5b1a2b;
-  --wine-deep: #3f0f1d;
-  --wine-soft: #7a2b3f;
-  --gold: #a98450;
-  --gold-soft: #c9a46b;
+  --ink: var(--color-ink);
+  --taupe: var(--color-ink-soft);
 
-  --line: rgba(58, 42, 34, 0.14);
-  --line-strong: rgba(58, 42, 34, 0.28);
+  /* "wine" = cor de ação/destaque (agora dourado escuro; 4,8:1 com texto branco) */
+  --wine: var(--color-gold-dark);
+  --wine-deep: #6f5530; /* hover e textos pequenos sobre fundo claro */
+  --wine-soft: var(--color-gold);
+  --gold: var(--color-gold);
+  --gold-soft: #c9a46b; /* detalhes sobre fundo escuro */
+
+  --line: var(--color-beige-line);
+  --line-strong: rgba(92, 83, 70, 0.42);
   --danger: #9b2c2c;
-  --success: #3b6b4f;
+  --success: #3b6b4f; /* verde mais escuro para textos de sucesso (contraste) */
 
   --font-display: 'Cormorant Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -34,5 +45,5 @@
   --section-y: clamp(72px, 11vw, 148px);
 
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
-  --shadow-soft: 0 1px 2px rgba(58, 42, 34, 0.06), 0 18px 40px -24px rgba(58, 42, 34, 0.35);
+  --shadow-soft: 0 1px 2px rgba(28, 26, 23, 0.06), 0 18px 40px -24px rgba(28, 26, 23, 0.32);
 }
