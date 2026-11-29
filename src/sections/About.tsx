@@ -1,4 +1,4 @@
-import { Container } from '@/components/ui/Container';
+/*import { Container } from '@/components/ui/Container';
 import { getPhoto } from '@/lib/images';
 import { BUSINESS } from '@/lib/config';
 import styles from './About.module.css';
@@ -57,3 +57,4 @@ export function About() {
     </section>
   );
 }
+*/

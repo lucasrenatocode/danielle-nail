@@ -1,4 +1,4 @@
-.section {
+/*.section {
   padding-block: var(--section-y);
   background: var(--ink);
   color: var(--cream);
@@ -48,3 +48,4 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+*/

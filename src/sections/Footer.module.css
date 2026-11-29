@@ -1,7 +1,7 @@
 .footer {
   background: var(--ink);
   color: rgba(247, 241, 232, 0.86);
-  padding-block: clamp(56px, 8vw, 96px) 32px;
+  padding-block: 28px;
 }
 .wrap {
   max-width: calc(var(--container) + var(--gutter) * 2);
@@ -9,54 +9,9 @@
   padding-inline: var(--gutter);
 }
 
-.top {
-  display: grid;
-  gap: 40px;
-  padding-bottom: clamp(40px, 6vw, 72px);
-  border-bottom: 1px solid rgba(247, 241, 232, 0.2);
-}
-
-.name {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  line-height: 1;
-  color: var(--cream);
-}
-.role {
-  margin-top: 12px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-}
-
-.colTitle {
-  margin-bottom: 12px;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(247, 241, 232, 0.6);
-}
-.link {
-  display: inline-block;
-  padding-block: 9px;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat;
-  transition: background-size 0.35s var(--ease), color 0.2s;
-}
-.link:hover,
-.link:focus-visible {
-  background-size: 100% 1px;
-  color: var(--cream);
-}
-
 .bottom {
   display: grid;
   gap: 8px;
-  padding-top: 28px;
   font-size: 0.85rem;
   color: rgba(247, 241, 232, 0.7);
 }
@@ -66,9 +21,6 @@
 }
 
 @media (min-width: 900px) {
-  .top {
-    grid-template-columns: 1.4fr 1fr 1fr;
-  }
   .bottom {
     grid-template-columns: 1fr auto;
     gap: 32px;

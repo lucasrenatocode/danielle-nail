@@ -11,6 +11,9 @@ import { GENERAL_WHATSAPP_MESSAGE, whatsappLink } from '@/lib/whatsapp';
 import type { Service } from '@/types';
 import styles from './Services.module.css';
 
+/** Valor da remoção, informado pela Danielle. */
+const REMOVAL_PRICE = 50;
+
 function Price({ label, value }: { label: string; value: number | null }) {
   return (
     <div className={styles.price}>
@@ -135,11 +138,16 @@ export function Services() {
         )}
 
         {state.status === 'ready' && state.services.length > 0 && (
-          <ul className={styles.list}>
-            {state.services.map((s) => (
-              <ServiceRow key={s.id} service={s} />
-            ))}
-          </ul>
+          <>
+            <ul className={styles.list}>
+              {state.services.map((s) => (
+                <ServiceRow key={s.id} service={s} />
+              ))}
+            </ul>
+            <p className={styles.notice}>
+              <strong>Aviso:</strong> a remoção tem o valor de {formatBRL(REMOVAL_PRICE)}.
+            </p>
+          </>
         )}
       </Container>
     </section>

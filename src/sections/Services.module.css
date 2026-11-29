@@ -110,3 +110,15 @@
     width: 100%;
   }
 }
+
+.notice {
+  margin-top: 28px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--taupe);
+  text-align: center;
+}
+.notice strong {
+  color: var(--ink);
+  font-weight: 600;
+}
