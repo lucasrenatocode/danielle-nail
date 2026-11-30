@@ -33,6 +33,8 @@ export interface BusinessSettings {
   max_daily_appointments: number;
   opening_time: string | null;
   closing_time: string | null;
+  break_start: string | null;
+  break_end: string | null;
   business_days: number[];
   slot_step_minutes: number;
   buffer_minutes: number;

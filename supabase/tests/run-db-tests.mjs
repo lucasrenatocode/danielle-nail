@@ -127,6 +127,9 @@ try {
   const [{ id: svc30 }] = await q(
     `insert into public.services (name, duration_minutes) values ('Serviço 30', 30) returning id`,
   );
+  const [{ id: svc120 }] = await q(
+    `insert into public.services (name, duration_minutes) values ('Serviço 120', 120) returning id`,
+  );
   const [{ id: svcNoDuration }] = await q(`insert into public.services (name) values ('Sem duração') returning id`);
   const [{ id: svcInactive }] = await q(
     `insert into public.services (name, duration_minutes, active) values ('Inativo', 60, false) returning id`,
@@ -147,10 +150,10 @@ try {
             slot_step_minutes=30, buffer_minutes=0, min_notice_minutes=0`,
   );
 
-  await test('limite diário no banco não aceita mais que 5', async () => {
+  await test('limite diário no banco não aceita mais que 10', async () => {
     let err = null;
     try {
-      await q(`update public.business_settings set max_daily_appointments = 6`);
+      await q(`update public.business_settings set max_daily_appointments = 11`);
     } catch (e) {
       err = e.message;
     }
@@ -247,6 +250,23 @@ try {
     await q(`update public.business_settings set buffer_minutes = 0`);
   });
 
+  await test('pausa do almoço: nenhum horário invade a pausa e a contagem recomeça depois dela', async () => {
+    await q(`update public.business_settings
+                set opening_time='08:00', closing_time='21:00', break_start='12:00', break_end='13:00',
+                    slot_step_minutes=120`);
+    const D = await day(20);
+    const s = await slots(svc120, D);
+    eq(s, ['08:00', '10:00', '13:00', '15:00', '17:00', '19:00'], 'horários com almoço');
+    eq(await bookErr(svc120, D, '12:00', 'Maria Souza', phone()), 'slot_unavailable', '12:00 invade o almoço');
+    eq(await bookErr(svc120, D, '11:00', 'Maria Souza', phone()), 'slot_unavailable', '11:00 invade o almoço');
+    eq(await bookErr(svc120, D, '13:00', 'Maria Souza', phone()), null, '13:00 é válido');
+    // pausa inválida: só início, ou fim antes do início
+    let e1 = null;
+    try { await q(`update public.business_settings set break_end = null`); } catch (e) { e1 = e.message; }
+    assert(e1 && /check/i.test(e1), 'pausa incompleta deve ser barrada');
+    await q(`update public.business_settings set break_start=null, break_end=null, opening_time='09:00', closing_time='18:00', slot_step_minutes=30`);
+  });
+
   // ------------------------------------------------------------------ concorrência
   await test('CONCORRÊNCIA: 16 pedidos simultâneos para o mesmo horário → só 1 reserva', async () => {
     const D = await day(8);
@@ -260,7 +280,7 @@ try {
     eq(n, 1);
   });
 
-  await test('CONCORRÊNCIA: 20 pedidos simultâneos em horários diferentes → no máximo 5 no dia', async () => {
+  await test('CONCORRÊNCIA: 20 pedidos simultâneos em horários diferentes → no máximo 6 no dia', async () => {
     const D = await day(9);
     const times = [];
     for (let h = 9; h < 18; h++) {
@@ -268,29 +288,29 @@ try {
     }
     const outcomes = await Promise.all(times.slice(0, 18).map((t, i) => bookErr(svc30, D, t, `Cliente Dia${i}`, phone())));
     const ok = outcomes.filter((o) => o === null).length;
-    eq(ok, 5, 'exatamente 5 aceitas');
-    eq(outcomes.filter((o) => o === 'daily_limit').length, 13, 'o resto recebe daily_limit');
+    eq(ok, 6, 'exatamente 6 aceitas');
+    eq(outcomes.filter((o) => o === 'daily_limit').length, 12, 'o resto recebe daily_limit');
     const [{ n }] = await q(`select count(*)::int as n from public.appointments where appointment_date=$1 and status<>'cancelled'`, [D]);
-    eq(n, 5);
+    eq(n, 6);
     eq(await slots(svc30, D), [], 'dia lotado some da disponibilidade');
     const dates = await asService((c) => c.query('select d::text from public.get_available_dates($1,$2,$3) d', [svc30, D, D]));
     eq(dates.rows.length, 0, 'get_available_dates não lista o dia lotado');
   });
 
-  await test('sexta reserva é recusada mesmo com horários livres (sequencial)', async () => {
+  await test('sétima reserva é recusada mesmo com horários livres (sequencial)', async () => {
     const D = await day(10);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const err = await bookErr(svc30, D, `${String(9 + i).padStart(2, '0')}:00`, `Cliente Seq${i}`, phone());
       eq(err, null);
     }
-    eq(await bookErr(svc30, D, '16:00', 'Cliente Seis', phone()), 'daily_limit');
+    eq(await bookErr(svc30, D, '16:00', 'Cliente Sete', phone()), 'daily_limit');
   });
 
   await test('cancelar libera vaga e horário', async () => {
     const D = await day(10);
     await q(`update public.appointments set status='cancelled' where appointment_date=$1 and start_time='09:00'`, [D]);
     assert((await slots(svc30, D)).includes('09:00'), 'horário cancelado volta');
-    eq(await bookErr(svc30, D, '16:00', 'Cliente Seis', phone()), null, 'vaga liberada');
+    eq(await bookErr(svc30, D, '16:00', 'Cliente Sete', phone()), null, 'vaga liberada');
   });
 
   await test('exclusion constraint barra sobreposição mesmo por INSERT direto (sem a função)', async () => {
@@ -331,7 +351,7 @@ try {
   await test('RLS: visitante vê só serviços ativos e não consegue alterar preços', async () => {
     const r = await as('anon', null, (c) => c.query('select name from public.services order by name'));
     assert(!r.rows.some((x) => x.name === 'Inativo'), 'inativo não aparece');
-    assert(r.rows.length === 3, `3 serviços ativos, vieram ${r.rows.length}`);
+    assert(r.rows.length === 4, `4 serviços ativos, vieram ${r.rows.length}`);
     let err = null;
     try {
       await as('anon', null, (c) => c.query(`update public.services set application_price = 1`));

@@ -52,6 +52,8 @@ interface Draft {
   days: number[];
   open: string;
   close: string;
+  breakStart: string;
+  breakEnd: string;
   step: string;
   buffer: string;
   notice: string;
@@ -64,6 +66,8 @@ function toDraft(s: BusinessSettings): Draft {
     days: s.business_days,
     open: s.opening_time ? formatTime(s.opening_time) : '',
     close: s.closing_time ? formatTime(s.closing_time) : '',
+    breakStart: s.break_start ? formatTime(s.break_start) : '',
+    breakEnd: s.break_end ? formatTime(s.break_end) : '',
     step: String(s.slot_step_minutes),
     buffer: String(s.buffer_minutes),
     notice: String(s.min_notice_minutes),
@@ -95,13 +99,21 @@ function SettingsForm({ initial }: { initial: BusinessSettings }) {
     const buffer = intInRange(d.buffer, 0, 240);
     const notice = intInRange(d.notice, 0, 10080);
     const horizon = intInRange(d.horizon, 1, 365);
-    const max = intInRange(d.max, 1, 5);
+    const max = intInRange(d.max, 1, 10);
     if (step === null || buffer === null || notice === null || horizon === null || max === null) {
-      setMsg({ ok: false, text: 'Revise os números: o limite diário vai de 1 a 5; o intervalo entre horários, de 5 a 240 minutos.' });
+      setMsg({ ok: false, text: 'Revise os números: o limite diário vai de 1 a 10; o intervalo entre horários, de 5 a 240 minutos.' });
       return;
     }
     if ((d.open && !d.close) || (!d.open && d.close) || (d.open && d.close && d.close <= d.open)) {
       setMsg({ ok: false, text: 'Informe abertura e fechamento, com o fechamento depois da abertura.' });
+      return;
+    }
+    if (
+      (d.breakStart && !d.breakEnd) ||
+      (!d.breakStart && d.breakEnd) ||
+      (d.breakStart && d.breakEnd && d.breakEnd <= d.breakStart)
+    ) {
+      setMsg({ ok: false, text: 'Informe o início e o fim do almoço, com o fim depois do início (ou deixe os dois vazios).' });
       return;
     }
     setBusy(true);
@@ -110,6 +122,8 @@ function SettingsForm({ initial }: { initial: BusinessSettings }) {
         business_days: d.days,
         opening_time: d.open || null,
         closing_time: d.close || null,
+        break_start: d.breakStart || null,
+        break_end: d.breakEnd || null,
         slot_step_minutes: step,
         buffer_minutes: buffer,
         min_notice_minutes: notice,
@@ -164,7 +178,20 @@ function SettingsForm({ initial }: { initial: BusinessSettings }) {
         </div>
 
         <div className={a.row2}>
-          <NumberField label="Limite de atendimentos por dia" help="De 1 a 5." value={d.max} onChange={(v) => set('max', v)} />
+          <label className={a.field}>
+            <span className={a.label}>Início do almoço</span>
+            <input type="time" className={a.control} value={d.breakStart} onChange={(e) => set('breakStart', e.target.value)} />
+            <span className={a.help}>Nenhum horário é oferecido durante a pausa. Deixe vazio se não houver.</span>
+          </label>
+          <label className={a.field}>
+            <span className={a.label}>Fim do almoço</span>
+            <input type="time" className={a.control} value={d.breakEnd} onChange={(e) => set('breakEnd', e.target.value)} />
+            <span className={a.help}>Os horários recomeçam a contar a partir daqui.</span>
+          </label>
+        </div>
+
+        <div className={a.row2}>
+          <NumberField label="Limite de atendimentos por dia" help="De 1 a 10." value={d.max} onChange={(v) => set('max', v)} />
           <NumberField label="Intervalo entre horários (min)" help="De quantos em quantos minutos um horário é oferecido." value={d.step} onChange={(v) => set('step', v)} />
           <NumberField label="Pausa entre atendimentos (min)" help="Tempo livre depois de cada atendimento." value={d.buffer} onChange={(v) => set('buffer', v)} />
           <NumberField label="Antecedência mínima (min)" help="Ex.: 120 = só reservas com 2 h de antecedência." value={d.notice} onChange={(v) => set('notice', v)} />
