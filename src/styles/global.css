@@ -8,6 +8,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) - 8px);
+  /* Reserva o espaço da barra de rolagem: ao abrir o modal a página não "pula" de lado. */
+  scrollbar-gutter: stable;
 }
 
 body {

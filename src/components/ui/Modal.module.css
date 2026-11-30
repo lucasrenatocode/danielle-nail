@@ -5,9 +5,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(40, 20, 26, 0.52);
-  backdrop-filter: blur(3px);
-  animation: fade 0.25s var(--ease);
+  /* Sem backdrop-filter: desfocar a página inteira a cada quadro é o que fazia a abertura travar. */
+  background: rgba(40, 20, 26, 0.6);
+  animation: fade 0.22s ease-out both;
 }
 
 .dialog {
@@ -19,7 +19,8 @@
   background: var(--ivory);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   box-shadow: 0 -20px 60px -20px rgba(40, 20, 26, 0.5);
-  animation: sheet 0.4s var(--ease);
+  animation: sheet 0.34s var(--ease) both;
+  will-change: transform, opacity;
   outline: none;
 }
 
@@ -73,7 +74,7 @@
     max-height: min(90dvh, 860px);
     border-radius: var(--radius-lg);
     box-shadow: 0 30px 80px -30px rgba(40, 20, 26, 0.6);
-    animation: pop 0.35s var(--ease);
+    animation: pop 0.3s var(--ease) both;
   }
   .header {
     padding: 22px 24px 16px 32px;
@@ -90,13 +91,20 @@
 }
 @keyframes sheet {
   from {
-    transform: translateY(40px);
+    transform: translate3d(0, 40px, 0);
     opacity: 0;
   }
 }
 @keyframes pop {
   from {
-    transform: translateY(14px) scale(0.985);
+    transform: translate3d(0, 14px, 0) scale(0.985);
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog {
+    animation: none;
   }
 }
