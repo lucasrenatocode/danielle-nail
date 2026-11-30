@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Service } from '@/types';
-import { fetchAvailableDates } from '@/services/bookingApi';
+import { fetchAvailableDates, prefetchDates, prefetchSlots } from '@/services/bookingApi';
 import { useAsync } from '@/hooks/useAsync';
 import { addMonths, firstOfMonth, lastOfMonth, parseISODate, todayInBusinessZone } from '@/lib/dates';
 import { friendlyBookingError, errorCode } from '@/lib/errors';
@@ -45,6 +45,16 @@ export function DateStep({ service, selected, onSelect }: Props) {
     autoJumps.current += 1;
     setView(next);
   }, [result, view.year, view.month0]);
+
+  // Enquanto a cliente olha o calendário, já busca os horários da 1ª data livre e o mês seguinte.
+  useEffect(() => {
+    if (result.status !== 'ok') return;
+    const first = result.data.dates[0];
+    if (first) prefetchSlots(service.id, first);
+    const n = addMonths(view.year, view.month0, 1);
+    const nextStart = firstOfMonth(n.year, n.month0);
+    if (nextStart <= result.data.horizon_end) prefetchDates(service.id, nextStart, lastOfMonth(n.year, n.month0));
+  }, [result, service.id, view.year, view.month0]);
 
   const horizonEnd = result.status === 'ok' ? result.data.horizon_end : null;
   const next = addMonths(view.year, view.month0, 1);

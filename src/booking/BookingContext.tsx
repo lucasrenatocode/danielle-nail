@@ -1,8 +1,10 @@
-import { createContext, lazy, Suspense, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Service } from '@/types';
+import { prefetchCurrentMonth, warmUpAvailability } from '@/services/bookingApi';
 
 // O modal só é baixado quando alguém clica em "Agendar": o carregamento inicial do site fica leve.
-const BookingModal = lazy(() => import('./BookingModal'));
+const loadModal = () => import('./BookingModal');
+const BookingModal = lazy(loadModal);
 
 interface BookingContextValue {
   /** Abre o fluxo de agendamento; com um serviço, pula direto para a escolha da data. */
@@ -17,7 +19,20 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   // chave nova a cada abertura: o fluxo sempre começa limpo
   const [session, setSession] = useState(0);
 
+  // Com o site já carregado e a página parada, baixa o modal e "acorda" a função de
+  // disponibilidade: o primeiro clique em "Agendar" deixa de esperar por isso.
+  useEffect(() => {
+    const run = () => {
+      void loadModal();
+      warmUpAvailability();
+    };
+    const t = globalThis.setTimeout(run, 1200);
+    return () => globalThis.clearTimeout(t);
+  }, []);
+
   const openBooking = useCallback((s?: Service) => {
+    warmUpAvailability();
+    if (s) prefetchCurrentMonth(s.id);
     setService(s ?? null);
     setSession((n) => n + 1);
     setOpen(true);

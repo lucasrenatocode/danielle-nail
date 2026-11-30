@@ -18,6 +18,8 @@ export function corsHeaders(req: Request): Record<string, string> {
     'Access-Control-Allow-Origin': allow,
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    // O navegador guarda a resposta do preflight e evita uma ida extra ao servidor em cada chamada.
+    'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };
 }

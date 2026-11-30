@@ -4,6 +4,7 @@ import { Modal } from '@/components/ui/Modal';
 import { createBooking } from '@/services/bookingApi';
 import { errorCode, friendlyBookingError } from '@/lib/errors';
 import { flowReducer, initFlow, STEP_ORDER } from './bookingFlow';
+import { prefetchCurrentMonth } from '@/services/bookingApi';
 import { ServiceStep } from './steps/ServiceStep';
 import { DateStep } from './steps/DateStep';
 import { TimeStep } from './steps/TimeStep';
@@ -81,7 +82,14 @@ export default function BookingModal({ initialService, onClose }: Props) {
         </div>
       )}
 
-      {state.step === 'service' && <ServiceStep onSelect={(service) => dispatch({ type: 'selectService', service })} />}
+      {state.step === 'service' && (
+        <ServiceStep
+          onSelect={(service) => {
+            prefetchCurrentMonth(service.id);
+            dispatch({ type: 'selectService', service });
+          }}
+        />
+      )}
 
       {state.step === 'date' && state.service && (
         <DateStep
